@@ -3,8 +3,10 @@ export const token = {
   set: (t) => localStorage.setItem('zt', t),
   clear: () => localStorage.removeItem('zt'),
 };
+const apiBaseUrl = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
 export async function api(path, { method = 'GET', body } = {}) {
-  const res = await fetch('/api' + path, {
+  const res = await fetch(apiBaseUrl + '/api' + path, {
     method,
     headers: { 'Content-Type': 'application/json', ...(token.get() && { Authorization: 'Bearer ' + token.get() }) },
     body: body && JSON.stringify(body),

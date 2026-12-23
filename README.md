@@ -33,4 +33,11 @@ zaitoon/
 
 ## Deploy as one service
 `cd client && npm run build`, then `cd ../server && NODE_ENV=production npm start`. Express serves `client/dist`.
+
+## Deploy frontend and API separately
+- Deploy `server/` to Render with the `start` command `npm start` and configure its existing environment variables (`MONGO_URI`, `JWT_SECRET`, and any admin credentials).
+- Deploy `client/` to Vercel using the Vite framework preset. Set `VITE_API_URL` in the Vercel project to the Render service's base URL (for example, `https://your-service.onrender.com`; do not append `/api`).
+- Set `CLIENT_URL` in Render to the deployed Vercel origin (for example, `https://your-site.vercel.app`). For multiple allowed origins, separate them with commas.
+- Redeploy the Vercel project after changing `VITE_API_URL`; Vite embeds it at build time.
+- For local development, leave `VITE_API_URL` unset to use Vite's `/api` proxy to `http://localhost:5000`.
 "# Zaitoon" 

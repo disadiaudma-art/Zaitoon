@@ -9,7 +9,8 @@ import { User, Category, Writing } from './models.js';
 import { driveEnabled, uploadWriting } from './drive.js';
 
 const app = express();
-app.use(cors());
+const allowedOrigins = (process.env.CLIENT_URL || '').split(',').map((origin) => origin.trim()).filter(Boolean);
+app.use(cors({ origin: allowedOrigins.length ? allowedOrigins : true }));
 app.use(express.json({ limit: '1mb' }));
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
